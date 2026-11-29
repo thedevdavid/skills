@@ -1,6 +1,6 @@
 ---
 name: upgrade-dependencies
-description: "Researches and applies required migrations for dependency and Agent Skill version bumps. Use when upgrading packages, lockfiles, majors, or Agent Skills/plugin packages. Skip when the request is supply-chain hardening only (Socket, ignore-scripts, Renovate security presets), or Renovate/Dependabot triage-only with no migration."
+description: "Research and apply required migrations for package, lockfile, major, and Agent Skill upgrades. Skip for supply-chain hardening or Renovate triage-only."
 license: MIT
 metadata:
   author: thedevdavid

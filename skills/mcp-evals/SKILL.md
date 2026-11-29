@@ -1,6 +1,6 @@
 ---
 name: mcp-evals
-description: "Builds, runs, and triages verification and evaluation suites for MCP servers and MCP Apps across Claude, OpenAI, and Gemini connectors with deterministic code/state graders and spend guards. Use when adding or running MCP evals, checking protocol/ui:// conformance, verifying OAuth challenges/scopes/revocation, importing test corpora into eval cases, or triaging and diffing eval runs. Skip when scaffolding an MCP server or widget without verification (use build-mcp-server or create-mcp-app) or pruning general test suites (use prune-tests)."
+description: "Build, run, and triage verification/eval suites for MCP servers and MCP Apps (Claude, OpenAI, Gemini) covering protocol/ui:// conformance, OAuth checks, and spend guards. Skip for pure scaffolding or general test pruning."
 license: MIT
 metadata:
   author: thedevdavid
