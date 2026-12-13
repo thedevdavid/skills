@@ -39,21 +39,33 @@ export function schemaProblems(value: unknown, schema: JsonSchema, path = ""): s
     const perBranch = branches.map((b) => schemaProblems(value, b, path));
     return perBranch.find((p) => p.length === 0) ?? perBranch[0] ?? [];
   }
-  if (Array.isArray(value) && schema.items) {
+  if (schema.items) {
+    if (!Array.isArray(value)) {
+      return [`expected array at "${path || "<root>"}"`];
+    }
     return value.flatMap((item, i) => schemaProblems(item, schema.items!, `${path}[${i}]`));
   }
-  if (!(isRecord(value) && schema.properties)) return [];
-  const at = (name: string) => (path ? `${path}.${name}` : name);
-  return [
-    ...(schema.required ?? [])
-      .filter((name) => !(name in value))
-      .map((name) => `missing required "${at(name)}"`),
-    ...Object.entries(value).flatMap(([name, child]) => {
-      const prop = schema.properties![name];
-      if (prop) return schemaProblems(child, prop, at(name));
-      return schema.additionalProperties === false ? [`invented name "${at(name)}"`] : [];
-    }),
-  ];
+  const expectsObject =
+    schema.type === "object" ||
+    (schema.type === undefined &&
+      (schema.properties !== undefined || (schema.required?.length ?? 0) > 0 || path === ""));
+  if (expectsObject) {
+    if (!isRecord(value)) {
+      return [`expected object at "${path || "<root>"}"`];
+    }
+    const at = (name: string) => (path ? `${path}.${name}` : name);
+    return [
+      ...(schema.required ?? [])
+        .filter((name) => !(name in value))
+        .map((name) => `missing required "${at(name)}"`),
+      ...Object.entries(value).flatMap(([name, child]) => {
+        const prop = schema.properties?.[name];
+        if (prop) return schemaProblems(child, prop, at(name));
+        return schema.additionalProperties === false ? [`invented name "${at(name)}"`] : [];
+      }),
+    ];
+  }
+  return [];
 }
 ```
 
@@ -81,7 +93,7 @@ export function failedOnlyByRetryableRefusals(
     failed.length > 0 &&
     failed.every((o) => {
       const [kind, tool] = o.check.split(":");
-      if (kind === "called" || !tool) return false; // Missing tool call is ALWAYS a real fail
+      if (kind === "called" || kind === "schema" || kind === "argument" || !tool) return false; // Missing call, invalid schema, or wrong argument is ALWAYS a real fail
       const first = calls.find((c) => c.name === tool);
       return Boolean(first?.isError && RETRYABLE_REFUSAL.test(first.result ?? ""));
     })
