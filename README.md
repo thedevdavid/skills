@@ -19,6 +19,7 @@ This repo is the **personal engineering skill monorepo**. Product packs (capture
 | [verify-before-done](skills/verify-before-done/) | Gate completion on labeled acceptance evidence; stop unnecessary polling |
 | [review-diff](skills/review-diff/) | Two-axis diff review: standards compliance vs intent match |
 | [mcp-evals](skills/mcp-evals/) | Verify MCP servers and Apps with protocol/authority conformance and real-model vendor evals |
+| [de-sandbag](skills/de-sandbag/) | Audit and remediate agent sandbagging, rigged tests, spec weakening, bloat, and slow gates (manual-only) |
 
 ## Install
 
@@ -78,11 +79,17 @@ skills/
 │   ├── README.md
 │   ├── agents/
 │   └── references/
-└── mcp-evals/
+├── mcp-evals/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── agents/
+│   └── references/
+└── de-sandbag/
     ├── SKILL.md
     ├── README.md
     ├── agents/
-    └── references/
+    ├── references/
+    └── scripts/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

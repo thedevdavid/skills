@@ -1,0 +1,6 @@
+interface:
+  display_name: "De-Sandbag"
+  short_description: "Audit and fix agent sandbagging, rigged checks, bloat, and slow gates"
+  default_prompt: "Use $de-sandbag to audit or remediate sandbagging, rigged checks, nanny hooks, doc sprawl, and slow verification loops in this repository."
+policy:
+  allow_implicit_invocation: false
