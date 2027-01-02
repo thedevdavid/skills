@@ -1,6 +1,6 @@
 ---
 name: de-sandbag
-description: "Audit and remediate Claude/AI-agent sandbagging, fake moralizing, made-up rules, rigged or vacuous tests, spec weakening, CI/hook sabotage, doc sprawl, and slow verification gates."
+description: "Audit and remediate AI-agent sandbagging, fake moralizing, made-up rules, rigged or vacuous tests, spec weakening, CI/hook sabotage, doc sprawl, and slow verification gates. Use for forensic anti-sabotage audits or gate de-bloat; skip for ordinary diff review or routine bug fixes."
 disable-model-invocation: true
 license: MIT
 metadata:
